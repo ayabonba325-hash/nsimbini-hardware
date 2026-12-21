@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request a Quote | Nsimbini Hardware</title>
+<meta name="description" content="Request a building materials and hardware quotation from Nsimbini Hardware in Durban.">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.quote-hero{background:linear-gradient(120deg,#171a1d,#343a40);color:white;padding:65px 7%}
+.quote-hero h1{font-size:clamp(2.3rem,6vw,3.8rem);margin:12px 0}
+.quote-hero p{color:#ddd;max-width:650px;line-height:1.8}
+.quote-section{padding:55px 7%;background:#f7f7f7}
+.quote-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:30px;max-width:1100px;margin:auto}
+.quote-form,.quote-info{background:white;padding:30px;border-radius:12px;box-shadow:0 5px 25px #0000000b}
+.quote-form label{display:block;font-weight:600;margin:17px 0 7px}
+.quote-form input,.quote-form select,.quote-form textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:6px;font:inherit;box-sizing:border-box}
+.quote-form textarea{min-height:120px;resize:vertical}
+.quote-form button{width:100%;border:0;background:#f47721;color:white;padding:15px;border-radius:6px;font-weight:bold;margin-top:20px;cursor:pointer;font-size:15px}
+.quote-info{background:#171a1d;color:white}
+.quote-info p{color:#ddd;line-height:1.8}
+.quote-info h3{color:#f47721}
+.quote-note{font-size:13px;color:#777;line-height:1.6;margin-top:15px}
+@media(max-width:750px){.quote-layout{grid-template-columns:1fr}.quote-section{padding:35px 5%}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+<div class="container header-inner">
+<a href="index.html" class="logo">
+<strong>NSIMBINI HARDWARE</strong>
+<span>BRICK &amp; BLOCK</span>
+</a>
+<button class="menu-toggle" aria-label="Open menu">☰</button>
+<nav class="main-nav">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="products.html">Products</a>
+<a href="specials.html">Special Offers</a>
+<a href="contact.html">Contact</a>
+<a href="quote.html" class="nav-cta">Get a Quote</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="quote-hero">
+<span style="color:#ff9a53;font-weight:bold">CUSTOMER ENQUIRIES</span>
+<h1>Request a Quote</h1>
+<p>
+Tell us what you need for your building, renovation or
+home improvement project. Complete the enquiry form
+to prepare your quotation request.
+</p>
+</section>
+
+<section class="quote-section">
+<div class="quote-layout">
+
+<div class="quote-form">
+<h2>Project Enquiry Form</h2>
+<p>Complete your details below.</p>
+
+<form id="quoteForm">
+
+<label for="customerName">Full Name *</label>
+<input id="customerName" type="text" placeholder="Your full name" required>
+
+<label for="customerPhone">Phone Number *</label>
+<input id="customerPhone" type="tel" placeholder="Your contact number" required>
+
+<label for="customerEmail">Email Address</label>
+<input id="customerEmail" type="email" placeholder="Your email address">
+
+<label for="product">Product Category *</label>
+<select id="product" required>
+<option value="">Choose a category</option>
+<option>Bricks & Blocks</option>
+<option>Cement & Construction</option>
+<option>Sand & Stone</option>
+<option>Tiles & Finishing</option>
+<option>Paint & Finishing</option>
+<option>Plumbing & Hardware</option>
+<option>Water Tanks & Concrete Poles</option>
+<option>Tools & Hardware</option>
+<option>Other</option>
+</select>
+
+<label for="quantity">Quantity Required</label>
+<input id="quantity" type="text" placeholder="e.g. 100 blocks, 20 bags">
+
+<label for="delivery">Your Area / Delivery Location</label>
+<input id="delivery" type="text" placeholder="Enter your area">
+
+<label for="details">Additional Project Details *</label>
+<textarea id="details" placeholder="Describe the products you need..." required></textarea>
+
+<button type="submit">PREPARE MY ENQUIRY</button>
+
+<p class="quote-note">
+This form currently prepares your enquiry message.
+It will not send or store information until the
+business WhatsApp number or a form service is connected.
+</p>
+</form>
+</div>
+
+<aside class="quote-info">
+<h3>Let's get your project moving.</h3>
+<p>
+Whether you need building materials, finishing products
+or hardware essentials, tell us what you are looking for.
+</p>
+
+<h3>What happens next?</h3>
+<p>1. Complete your enquiry details.</p>
+<p>2. Prepare your enquiry message.</p>
+<p>3. Send it to Nsimbini Hardware once the official contact channel is connected.</p>
+
+<h3>Our service areas</h3>
+<p>Golokodo-Ensimbini</p>
+<p>Folweni, Durban</p>
+
+<p>Prices, stock and delivery arrangements are confirmed directly.</p>
+</aside>
+
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="container">
+<h3>NSIMBINI HARDWARE</h3>
+<p>BRICK &amp; BLOCK</p>
+<p>Serving Golokodo-Ensimbini and Folweni, Durban.</p>
+<p>© 2026 Nsimbini Hardware. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+document.getElementById("quoteForm").addEventListener("submit",function(event){
+event.preventDefault();
+
+const name=document.getElementById("customerName").value.trim();
+const phone=document.getElementById("customerPhone").value.trim();
+const email=document.getElementById("customerEmail").value.trim();
+const product=document.getElementById("product").value;
+const quantity=document.getElementById("quantity").value.trim();
+const delivery=document.getElementById("delivery").value.trim();
+const details=document.getElementById("details").value.trim();
+
+const message=
+"NSIMBINI HARDWARE - QUOTATION ENQUIRY\n\n"+
+"Name: "+name+"\n"+
+"Phone: "+phone+"\n"+
+"Email: "+(email||"Not supplied")+"\n"+
+"Product: "+product+"\n"+
+"Quantity: "+(quantity||"Not specified")+"\n"+
+"Area: "+(delivery||"Not specified")+"\n"+
+"Project details: "+details;
+
+const url="https://wa.me/?text="+encodeURIComponent(message);
+window.open(url,"_blank");
+});
+</script>
+
+<script src="js/script.js"></script>
+</body>
+</html>
